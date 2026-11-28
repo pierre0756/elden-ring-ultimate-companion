@@ -381,6 +381,7 @@ window.toggleGraceboundMapDone=id=>{
  if(checked)state.done[key]=true;else delete state.done[key];
  if(marker&&COLLECTION_CATS.includes(marker.cat)){if(checked)state.collected[id]=true;else delete state.collected[id];store.set("gb_collected",JSON.stringify(state.collected));}
  store.set("gb_done",JSON.stringify(state.done));
+ document.dispatchEvent(new CustomEvent("gracebound:mapdone",{detail:{id,done:checked}}));
  if($("#view-journal").classList.contains("active"))renderJournal();
  renderCollectibles();updateProgress();
  return checked;
@@ -605,7 +606,7 @@ function init(){
  $("#journalTasks").addEventListener("change",e=>{
   const n=e.target.closest("[data-journal-check]");if(!n)return;
   state.done[n.dataset.journalCheck]=n.checked;if(!n.checked)delete state.done[n.dataset.journalCheck];
-  if(n.dataset.journalCheck.startsWith("map:")){const id=n.dataset.journalCheck.slice(4),marker=(window.ER_MAP_MARKERS||[]).find(m=>m.id===id);if(marker&&COLLECTION_CATS.includes(marker.cat)){if(n.checked)state.collected[id]=true;else delete state.collected[id];store.set("gb_collected",JSON.stringify(state.collected));}}
+  if(n.dataset.journalCheck.startsWith("map:")){const id=n.dataset.journalCheck.slice(4),marker=(window.ER_MAP_MARKERS||[]).find(m=>m.id===id);if(marker){document.dispatchEvent(new CustomEvent("gracebound:mapdone",{detail:{id,done:n.checked}}));if(COLLECTION_CATS.includes(marker.cat)){if(n.checked)state.collected[id]=true;else delete state.collected[id];store.set("gb_collected",JSON.stringify(state.collected));}}}
   store.set("gb_done",JSON.stringify(state.done));renderStats();renderJournal();
  });
  $("#notesInput").addEventListener("input",()=>{store.set("gb_notes",$("#notesInput").value);$("#saveHint").textContent=t("autoSaved")});
@@ -627,7 +628,7 @@ function init(){
  $("#collectionSearch").addEventListener("input",()=>{collectionPage=0;renderCollectibles()});
  ["collectionCategory","collectionStatus","collectionScope"].forEach(id=>$("#"+id).addEventListener("change",()=>{collectionPage=0;renderCollectibles()}));
  $("#resetCollectionFilters").addEventListener("click",()=>{$("#collectionSearch").value="";$("#collectionCategory").value="all";$("#collectionStatus").value="remaining";$("#collectionScope").value="all";collectionPage=0;renderCollectibles()});
- $("#collectionList").addEventListener("change",e=>{const cb=e.target.closest("[data-collection-check]");if(!cb)return;if(cb.checked){state.collected[cb.dataset.collectionCheck]=true;state.done["map:"+cb.dataset.collectionCheck]=true}else{delete state.collected[cb.dataset.collectionCheck];delete state.done["map:"+cb.dataset.collectionCheck]}store.set("gb_collected",JSON.stringify(state.collected));store.set("gb_done",JSON.stringify(state.done));renderCollectibles();if($("#journalFilter").value==="map")renderJournal()});
+ $("#collectionList").addEventListener("change",e=>{const cb=e.target.closest("[data-collection-check]");if(!cb)return;if(cb.checked){state.collected[cb.dataset.collectionCheck]=true;state.done["map:"+cb.dataset.collectionCheck]=true}else{delete state.collected[cb.dataset.collectionCheck];delete state.done["map:"+cb.dataset.collectionCheck]}store.set("gb_collected",JSON.stringify(state.collected));store.set("gb_done",JSON.stringify(state.done));document.dispatchEvent(new CustomEvent("gracebound:mapdone",{detail:{id:cb.dataset.collectionCheck,done:cb.checked}}));renderCollectibles();if($("#journalFilter").value==="map")renderJournal()});
  $("#collectionPagination").addEventListener("click",e=>{const b=e.target.closest("[data-collection-page]");if(b&&!b.disabled){collectionPage+=Number(b.dataset.collectionPage);renderCollectibles()}});
  $("#collectionList").addEventListener("click",e=>{const b=e.target.closest("[data-focus-collection]");if(b)window.focusGraceboundMapMarker?.(b.dataset.focusCollection)});
  $("#resetProgress").addEventListener("click",()=>{
