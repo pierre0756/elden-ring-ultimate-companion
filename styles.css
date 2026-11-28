@@ -350,3 +350,14 @@ footer{max-width:1420px;margin:0 auto;padding:25px clamp(20px,5vw,78px) 35px;bor
 .map-cat-dot.dungeon{background:#b99768}.map-cat-dot.spell{background:#9b78cb}.map-cat-dot.smithing{background:#82a7a0}.map-cat-dot.somber{background:#8494bd}.pin-dungeon,.pin-spell,.pin-smithing,.pin-somber{box-shadow:0 0 0 2px rgba(10,12,10,.78),0 2px 8px rgba(0,0,0,.4)}
 
 .build-checklist{display:grid;gap:8px}.build-checklist article{display:grid;grid-template-columns:1fr;gap:4px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px}.build-checklist h4{font:500 11px Cinzel;color:var(--gold2);margin:0}.build-checklist p{font-size:10px;line-height:1.65;color:var(--muted);margin:0}
+
+/* Search and quick progress controls in the travel journal */
+.journal-search-row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.journal-search-row .search-box{max-width:420px;flex:1}
+.journal-search-row .search-box input{width:100%}
+.journal-pagination{display:flex;align-items:center;justify-content:center;gap:16px;padding:16px 0 4px;color:var(--muted);font-size:10px}
+.journal-pagination button:disabled{opacity:.4;cursor:not-allowed}
+.journal-empty{padding:18px}
+.popup-complete{align-self:flex-start;margin-top:6px;border:1px solid #8d7447;border-radius:6px;padding:6px 8px;background:#f4e9ce;color:#392e19;font-size:11px;font-weight:700;cursor:pointer}
+.popup-complete.is-done{border-color:#4d7654;background:#e4f1df;color:#284b2e}
+@media(max-width:700px){.journal-search-row{align-items:stretch;flex-direction:column}.journal-search-row .search-box{max-width:none}}
