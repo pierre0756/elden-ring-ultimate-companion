@@ -28,9 +28,9 @@
     tileSize:256,minNativeZoom:0,maxNativeZoom:6,noWrap:true,bounds,
     updateWhenIdle:true,keepBuffer:2
   });
-  const markerIcon = cat => {
+  const markerIcon = (cat, completed=false) => {
     const d=CAT[cat]||CAT.grace;
-    return L.divIcon({className:"",html:`<span class="er-map-pin pin-${cat}" style="--pin-color:${d.color}">${d.icon}</span>`,iconSize:[25,25],iconAnchor:[12,12],popupAnchor:[0,-12]});
+    return L.divIcon({className:"",html:`<span class="er-map-pin pin-${cat}${completed?" pin-complete":""}" style="--pin-color:${d.color}">${d.icon}</span>`,iconSize:[25,25],iconAnchor:[12,12],popupAnchor:[0,-12]});
   };
   const popupHtml = (m, custom=false) => {
     const d=CAT[m.cat]||{label:"Eigener Wegpunkt"};
@@ -64,7 +64,7 @@
   let mainMarkerRefs=new Map(),bossMarkerRefs=new Map();
 
   function addPin(target,m,group,refs,custom=false){
-    const marker=L.marker(xy(m.px,m.py),{icon:custom?L.divIcon({className:"",html:'<span class="er-custom-pin">★</span>',iconSize:[27,27],iconAnchor:[13,13]}):markerIcon(m.cat)});
+    const marker=L.marker(xy(m.px,m.py),{icon:custom?L.divIcon({className:"",html:'<span class="er-custom-pin">★</span>',iconSize:[27,27],iconAnchor:[13,13]}):markerIcon(m.cat,!!window.isGraceboundMapDone?.(m.id))});
     marker.bindPopup(popupHtml(m,custom),{maxWidth:230});
     group.addLayer(marker); if(refs&&m.id)refs.set(m.id,marker);
     return marker;
@@ -192,6 +192,7 @@
 
   document.addEventListener("DOMContentLoaded",()=>{
     if(!window.L)return;
+    document.addEventListener("gracebound:mapdone",e=>{const {id,done}=e.detail||{},m=MARKERS.find(x=>x.id===id);if(!m)return;const icon=markerIcon(m.cat,!!done);mainMarkerRefs.get(id)?.setIcon(icon);bossMarkerRefs.get(id)?.setIcon(icon);});
     try{customPins=JSON.parse(localStorage.getItem("gb_custom_pins")||"[]");if(!Array.isArray(customPins))customPins=[];}catch(e){customPins=[];}
     main=makeMap("erMap","M00");
     boss=makeMap("bossMap","M00");
