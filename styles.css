@@ -361,3 +361,44 @@ footer{max-width:1420px;margin:0 auto;padding:25px clamp(20px,5vw,78px) 35px;bor
 .popup-complete{align-self:flex-start;margin-top:6px;border:1px solid #8d7447;border-radius:6px;padding:6px 8px;background:#f4e9ce;color:#392e19;font-size:11px;font-weight:700;cursor:pointer}
 .popup-complete.is-done{border-color:#4d7654;background:#e4f1df;color:#284b2e}
 @media(max-width:700px){.journal-search-row{align-items:stretch;flex-direction:column}.journal-search-row .search-box{max-width:none}}
+
+/* Checked items recede visually while staying readable. */
+.journal-task.done{background:var(--panel2);filter:grayscale(.82);opacity:.68}
+.journal-task.done span,.journal-task.done small{color:#8f8f88}
+.collection-row.is-found{background:var(--panel2);filter:grayscale(.8);opacity:.72}
+.collection-row.is-found .collection-item-copy strong{text-decoration:line-through;color:#888}
+.er-map-pin.pin-complete{filter:grayscale(1);opacity:.48}
+.popup-complete.is-done{filter:grayscale(.8);opacity:.75}
+/* Larger, calmer build cards with clear reading order. */
+.build-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.build-card{padding:clamp(24px,3vw,36px);border-radius:12px}
+.build-card h3{font-size:clamp(25px,2.5vw,32px);line-height:1.25;margin:13px 0 10px}
+.build-tag{font-size:11px;letter-spacing:1.5px}
+.build-description{font-size:14px;line-height:1.75;min-height:0;margin:0 0 16px}
+.build-class{font-size:13px;padding-top:15px}
+.build-stats{font-size:14px;line-height:1.9;padding:16px;margin:8px 0 18px}
+.build-stats strong{font-size:18px}
+.build-card .prepare-build-btn,.build-card .build-detail-open{font-size:13px;padding:11px 13px;margin:0 0 9px;border:1px solid var(--line);border-radius:8px;text-align:left;background:var(--panel2)}
+.build-card .build-detail-open{color:var(--gold2);border-color:#c8a86a66}
+.build-gear h4,.build-variants-title{font-size:17px;margin:18px 0 10px}
+.build-gear p,.build-find,.build-variant p{font-size:13px;line-height:1.75}
+.build-variant{padding:16px 0}
+.build-variant b{font-size:16px}
+.build-planner-link{font-size:12px;padding:13px 15px}
+.build-fieldguide{margin-top:19px;padding-top:15px}
+.build-fieldguide h4{font-size:16px}
+.build-grid-extra{margin-top:22px}
+.build-level-note{font-size:13px;padding:15px 18px}
+.build-detail-dialog{width:min(1040px,calc(100% - 28px))}
+.build-detail-summary,.build-detail-disclaimer{font-size:14px;line-height:1.75}
+.build-detail-class{font-size:13px}
+.build-detail-section>h3{font-size:19px}
+.build-milestone-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.build-milestone{padding:14px}
+.build-milestone>p,.build-milestone small{font-size:12px;line-height:1.7}
+.build-detail-item-list{gap:12px}
+.build-detail-item-list article{padding:15px}
+.build-detail-item-list h4{font-size:15px}
+.build-detail-item-list p,.build-detail-section>p{font-size:13px;line-height:1.75}
+@media(max-width:900px){.build-grid{grid-template-columns:1fr}.build-milestone-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.build-card{padding:21px}.build-card h3{font-size:25px}.build-gear p,.build-find,.build-variant p{font-size:12px}.build-milestone-list,.build-detail-item-list{grid-template-columns:1fr}}
