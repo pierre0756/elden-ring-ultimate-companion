@@ -38,8 +38,10 @@
     const categoryLabel=document.documentElement.lang==="en"?(d.en||d.label):d.label;
     const description=talismanInfo?.sum||(m.cat==="talisman"?"Fundort auf der Karte":m.desc||m.location||categoryLabel);
     const spellLink=m.cat==="spell"?`<a class="popup-more" href="https://eldenring.wiki.gg/wiki/${encodeURIComponent(m.name.replace(/ /g,"_"))}" target="_blank" rel="noopener noreferrer">${document.documentElement.lang==="de"?"Zauber-Infos öffnen":"Open spell guide"} ↗</a>`:"";
+    const done=!custom&&!!window.isGraceboundMapDone?.(m.id);
+    const completeButton=!custom?`<button type="button" class="popup-complete ${done?"is-done":""}" data-map-complete="${safe(m.id)}" aria-pressed="${done}">${done?(document.documentElement.lang==="de"?"Erledigt ✓":"Completed ✓"):(document.documentElement.lang==="de"?"Als erledigt markieren":"Mark as completed")}</button>`:"";
     const infoButton=!custom&&["boss","npc"].includes(m.cat)?`<button type="button" class="popup-more" data-open-map-entry="${safe(m.cat)}" data-map-entry-name="${safe(m.name)}" data-map-entry-location="${safe(m.desc||layerName(m.master))}">${document.documentElement.lang==="de"?"Informationen öffnen":"Open information"} ↗</button>`:"";
-    return `<div class="er-popup"><b>${safe(m.name)}</b><span>${safe(description)}</span><small>${safe(custom?"Eigener Wegpunkt":categoryLabel+" · "+layerName(m.master))}</small>${infoButton}${spellLink}${custom&&m.note?`<p>${safe(m.note)}</p>`:""}${custom?`<button type="button" class="popup-delete" data-delete-custom-pin="${safe(m.id)}">Wegpunkt löschen</button>`:""}</div>`;
+    return `<div class="er-popup"><b>${safe(m.name)}</b><span>${safe(description)}</span><small>${safe(custom?"Eigener Wegpunkt":categoryLabel+" · "+layerName(m.master))}</small>${completeButton}${infoButton}${spellLink}${custom&&m.note?`<p>${safe(m.note)}</p>`:""}${custom?`<button type="button" class="popup-delete" data-delete-custom-pin="${safe(m.id)}">Wegpunkt löschen</button>`:""}</div>`;
   };
 
   function makeMap(id, master="M00") {
@@ -215,6 +217,8 @@
       const m=MARKERS.find(x=>x.id===b.dataset.bossResult);if(m)focusBoss(m);
     });
     document.addEventListener("click",e=>{
+      const complete=e.target.closest("[data-map-complete]");
+      if(complete){e.preventDefault();e.stopPropagation();const checked=window.toggleGraceboundMapDone?.(complete.dataset.mapComplete);complete.classList.toggle("is-done",!!checked);complete.setAttribute("aria-pressed",String(!!checked));complete.textContent=checked?(document.documentElement.lang==="de"?"Erledigt ✓":"Completed ✓"):(document.documentElement.lang==="de"?"Als erledigt markieren":"Mark as completed");return;}
       const info=e.target.closest("[data-open-map-entry]");
       if(info){e.preventDefault();window.openGraceboundMapEntry?.(info.dataset.openMapEntry,info.dataset.mapEntryName,info.dataset.mapEntryLocation);return;}
       const a=e.target.closest("[data-delete-custom-pin],[data-remove-custom-pin]");
